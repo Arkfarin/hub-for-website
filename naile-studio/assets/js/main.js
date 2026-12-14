@@ -1,0 +1,191 @@
+(() => {
+  'use strict';
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const header = $('#header');
+  const menuButton = $('#mobile-toggle');
+  const menu = $('#mobile-panel');
+  const translations = (() => {
+    try { return JSON.parse($('#page-translations')?.textContent || '{}'); }
+    catch { return {}; }
+  })();
+
+  // Sticky header and accessible mobile navigation.
+  const adjustMenu = () => {
+    if (header && menu) menu.style.setProperty('--menu-top', `${Math.round(header.getBoundingClientRect().bottom)}px`);
+  };
+  const setMenu = (open) => {
+    if (!menu || !menuButton) return;
+    menu.classList.toggle('open', open);
+    menu.inert = !open;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('locked', open);
+    adjustMenu();
+  };
+  menuButton?.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  $$('.mobile-nav a, .mobile-langs a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  const updateScroll = () => {
+    header?.classList.toggle('scrolled', window.scrollY > 8);
+    adjustMenu();
+  };
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 860) setMenu(false);
+    adjustMenu();
+  });
+  updateScroll();
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.classList.contains('open')) {
+      setMenu(false); menuButton?.focus();
+    }
+  });
+
+  // Motion-safe reveal animations.
+  const reveals = $$('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -30px 0px', threshold: 0.04 });
+    reveals.forEach(el => observer.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('in-view'));
+  }
+
+  // Page-local content filters (these do not turn the website into an SPA).
+  $$('[data-filter-group]').forEach(group => {
+    const buttons = $$('[data-filter]', group);
+    const items = group.dataset.filterGroup === 'gallery' ? $$('.work-card') : $$('.price-card');
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      items.forEach(item => { item.hidden = filter !== 'all' && item.dataset.category !== filter; });
+    }));
+  });
+
+  // FAQ accordion: aria-expanded and visual state always stay in sync.
+  $$('.faq-item').forEach(item => {
+    const button = $('.faq-q', item);
+    button?.addEventListener('click', () => {
+      const open = !item.classList.contains('open');
+      item.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  // Accessible gallery lightbox with keyboard navigation.
+  const lightbox = $('#lightbox');
+  if (lightbox) {
+    const cards = $$('[data-lightbox]');
+    const largeImage = $('img', lightbox);
+    const caption = $('.lightbox-caption', lightbox);
+    const close = $('.lightbox-close', lightbox);
+    let active = 0;
+    let previousFocus = null;
+    const visibleCards = () => cards.filter(card => !card.hidden);
+    const show = card => {
+      largeImage.src = card.dataset.photo;
+      largeImage.alt = card.dataset.caption || '';
+      caption.textContent = card.dataset.caption || '';
+    };
+    const open = card => {
+      previousFocus = document.activeElement;
+      active = visibleCards().indexOf(card);
+      if (active < 0) return;
+      show(card);
+      lightbox.classList.add('show');
+      document.body.classList.add('locked');
+      close.focus();
+    };
+    const hide = () => {
+      lightbox.classList.remove('show');
+      document.body.classList.remove('locked');
+      largeImage.removeAttribute('src');
+      previousFocus?.focus();
+    };
+    const go = step => {
+      const items = visibleCards();
+      if (!items.length) return;
+      active = (active + step + items.length) % items.length;
+      show(items[active]);
+    };
+    cards.forEach(card => card.addEventListener('click', () => open(card)));
+    close.addEventListener('click', hide);
+    $('.prev', lightbox).addEventListener('click', () => go(-1));
+    $('.next', lightbox).addEventListener('click', () => go(1));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) hide(); });
+    document.addEventListener('keydown', e => {
+      if (!lightbox.classList.contains('show')) return;
+      if (e.key === 'Escape') { e.preventDefault(); hide(); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+      if (e.key === 'Tab') {
+        const focusables = $$('.lightbox-close, .lightbox-arrow', lightbox);
+        const i = focusables.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); focusables[focusables.length - 1].focus(); }
+        else if (!e.shiftKey && i === focusables.length - 1) { e.preventDefault(); focusables[0].focus(); }
+      }
+    });
+  }
+
+  // Booking: validate fields, localize the message and open WhatsApp directly.
+  const booking = $('#booking-form');
+  if (booking) {
+    const dateField = $('#date');
+    const today = new Date();
+    dateField.min = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+    const selected = new URLSearchParams(location.search).get('service');
+    if (selected !== null && /^(0|[1-9]\d*)$/.test(selected) && Number(selected) < $('#service').options.length - 1) $('#service').value = selected;
+    const lang = document.documentElement.lang || 'ru';
+    const formatDate = (input) => {
+      const [year, month, day] = input.split('-').map(Number);
+      if (lang !== 'en') return `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
+      return new Intl.DateTimeFormat('en-US', {
+        year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
+      }).format(new Date(Date.UTC(year, month - 1, day)));
+    };
+    booking.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!booking.reportValidity()) return;
+      const data = new FormData(booking);
+      const phone = String(data.get('phone') || '').trim();
+      if (phone.replace(/\D/g, '').length < 7) {
+        $('#phone').setCustomValidity(translations.phoneError || 'Please enter a valid phone number');
+        $('#phone').reportValidity();
+        return;
+      }
+      const index = Number(data.get('service'));
+      const variables = {
+        name: String(data.get('name') || '').trim(),
+        service: translations.serviceNames?.[index] || $('#service').selectedOptions[0].textContent.trim(),
+        date: formatDate(String(data.get('date'))),
+        time: String(data.get('time'))
+      };
+      const template = translations.messageTemplate || 'Hello! My name is {name}, and I would like to book {service} on {date} at {time}.';
+      let message = template.replace(/\{(name|service|date|time)\}/g, (_, key) => variables[key]);
+      message += `\n\n${translations.messagePhoneLabel || 'Phone'}: ${phone}`;
+      const note = String(data.get('comment') || '').trim();
+      if (note) message += `\n${translations.messageNoteLabel || 'Notes'}: ${note}`;
+      const studioNumber = String(window.NAILE_CONFIG?.whatsappNumber || '').replace(/\D/g, '');
+      const url = `https://wa.me/${studioNumber}?text=${encodeURIComponent(message)}`;
+      window.location.assign(url);
+    });
+    $('#phone').addEventListener('input', event => event.currentTarget.setCustomValidity(''));
+  }
+
+  // Avoid obscuring footer content on mobile.
+  const mobileBooking = $('.mobile-booking');
+  if (mobileBooking && 'IntersectionObserver' in window) {
+    const footerObserver = new IntersectionObserver(entries => {
+      mobileBooking.classList.toggle('offscreen', entries[0].isIntersecting);
+    });
+    const footer = $('.footer');
+    if (footer) footerObserver.observe(footer);
+  }
+
+  $$('[data-scroll-top]').forEach(button => button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })));
+})();
