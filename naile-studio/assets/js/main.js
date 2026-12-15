@@ -12,6 +12,13 @@
       return {};
     }
   })();
+  const studioWhatsappUrl = (message) => {
+    const number = String(window.NAILE_CONFIG?.whatsappNumber || "").replace(
+      /\D/g,
+      "",
+    );
+    return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  };
 
   // Sticky header and accessible mobile navigation.
   const adjustMenu = () => {
@@ -236,15 +243,55 @@
       const note = String(data.get("comment") || "").trim();
       if (note)
         message += `\n${translations.messageNoteLabel || "Notes"}: ${note}`;
-      const studioNumber = String(
-        window.NAILE_CONFIG?.whatsappNumber || "",
-      ).replace(/\D/g, "");
-      const url = `https://wa.me/${studioNumber}?text=${encodeURIComponent(message)}`;
-      window.location.assign(url);
+      window.location.assign(studioWhatsappUrl(message));
     });
     $("#phone").addEventListener("input", (event) =>
       event.currentTarget.setCustomValidity(""),
     );
+  }
+
+  // Reviews are composed locally and handed to the studio via WhatsApp.
+  // The website is static, so submitting does not publish a review automatically.
+  const reviewForm = $("#review-form");
+  if (reviewForm) {
+    const reviewName = $("#review-name");
+    const reviewText = $("#review-text");
+    [reviewName, reviewText].forEach((field) =>
+      field.addEventListener("input", () => field.setCustomValidity("")),
+    );
+    reviewForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!reviewForm.reportValidity()) return;
+      const data = new FormData(reviewForm);
+      const name = String(data.get("name") || "").trim();
+      const rating = Number(data.get("rating"));
+      const review = String(data.get("review") || "").trim();
+      if (name.length < 2) {
+        reviewName.setCustomValidity(
+          translations.reviewNameError || "Enter your name.",
+        );
+        reviewName.reportValidity();
+        return;
+      }
+      if (review.length < 10) {
+        reviewText.setCustomValidity(
+          translations.reviewTextError || "Please write a longer review.",
+        );
+        reviewText.reportValidity();
+        return;
+      }
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) return;
+      const publish = data.get("publish") === "yes";
+      const message = [
+        translations.reviewMsgIntro || "Naile Studio review",
+        "",
+        `${translations.reviewMsgName || "Name"}: ${name}`,
+        `${translations.reviewMsgRating || "Rating"}: ${rating}/5`,
+        `${translations.reviewMsgText || "Review"}: ${review}`,
+        `${translations.reviewMsgPublish || "Permission to publish"}: ${publish ? translations.reviewMsgYes || "yes" : translations.reviewMsgNo || "no"}`,
+      ].join("\n");
+      window.location.assign(studioWhatsappUrl(message));
+    });
   }
 
   // Avoid obscuring footer content on mobile.

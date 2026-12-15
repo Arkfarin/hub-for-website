@@ -43,7 +43,16 @@
           "Nail strengthening",
           "French / nail art",
           "Hand SPA ritual"
-        ]
+        ],
+        "reviewMsgIntro": "Naile Studio review",
+        "reviewMsgName": "Name",
+        "reviewMsgRating": "Rating",
+        "reviewMsgText": "Review",
+        "reviewMsgPublish": "Permission to publish",
+        "reviewMsgYes": "yes",
+        "reviewMsgNo": "no",
+        "reviewNameError": "Please enter a name of at least 2 characters.",
+        "reviewTextError": "Please write at least 10 characters."
       }
     </script>
   </head>
@@ -297,6 +306,113 @@
               class="contact-image"
             />
           </aside>
+        </div>
+      </section>
+      <section class="section-pad review-form-section" id="leave-review">
+        <div class="container review-form-layout">
+          <div class="review-form-intro reveal">
+            <div class="eyebrow">AFTER YOUR VISIT</div>
+            <h2 class="section-title">Share your <em>experience.</em></h2>
+            <p class="body-copy">
+              Had a manicure with us? Tell us how it went.
+            </p>
+          </div>
+          <div class="booking-panel reveal">
+            <form id="review-form">
+              <div class="field">
+                <label for="review-name">Your name *</label
+                ><input
+                  id="review-name"
+                  name="name"
+                  type="text"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  autocomplete="name"
+                  placeholder="How should we address you?"
+                />
+              </div>
+              <fieldset class="review-rating-field">
+                <legend>Rating *</legend>
+                <div class="review-stars">
+                  <label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="1"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">1 out of 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="2"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">2 out of 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="3"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">3 out of 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="4"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">4 out of 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="5"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">5 out of 5</span></label
+                  >
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="review-text">Your review *</label
+                ><textarea
+                  id="review-text"
+                  name="review"
+                  required
+                  minlength="10"
+                  maxlength="1000"
+                  rows="5"
+                  placeholder="What did you like? What could we improve?"
+                ></textarea>
+              </div>
+              <label class="review-consent"
+                ><input type="checkbox" name="publish" value="yes" /><span
+                  >I agree to my review being published on the studio
+                  website.</span
+                ></label
+              >
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Send review<svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M7 5h12v12" />
+                  </svg>
+                </button>
+                <p class="form-note">
+                  WhatsApp will open with your review ready. Tap Send to submit
+                  it.
+                </p>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
     </main>

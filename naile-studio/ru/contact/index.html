@@ -43,7 +43,16 @@
           "Укрепление ногтей",
           "Френч / nail art",
           "SPA-уход для рук"
-        ]
+        ],
+        "reviewMsgIntro": "Отзыв о Naile Studio",
+        "reviewMsgName": "Имя",
+        "reviewMsgRating": "Оценка",
+        "reviewMsgText": "Отзыв",
+        "reviewMsgPublish": "Разрешение на публикацию",
+        "reviewMsgYes": "да",
+        "reviewMsgNo": "нет",
+        "reviewNameError": "Укажи имя (не менее 2 символов).",
+        "reviewTextError": "Напиши отзыв хотя бы из 10 символов."
       }
     </script>
   </head>
@@ -287,6 +296,112 @@
               class="contact-image"
             />
           </aside>
+        </div>
+      </section>
+      <section class="section-pad review-form-section" id="leave-review">
+        <div class="container review-form-layout">
+          <div class="review-form-intro reveal">
+            <div class="eyebrow">AFTER YOUR VISIT</div>
+            <h2 class="section-title">Поделись <em>впечатлениями.</em></h2>
+            <p class="body-copy">
+              Уже была у нас на маникюре? Расскажи, как всё прошло.
+            </p>
+          </div>
+          <div class="booking-panel reveal">
+            <form id="review-form">
+              <div class="field">
+                <label for="review-name">Твоё имя *</label
+                ><input
+                  id="review-name"
+                  name="name"
+                  type="text"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  autocomplete="name"
+                  placeholder="Как к тебе обращаться"
+                />
+              </div>
+              <fieldset class="review-rating-field">
+                <legend>Оценка *</legend>
+                <div class="review-stars">
+                  <label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="1"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">1 из 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="2"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">2 из 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="3"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">3 из 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="4"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">4 из 5</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="5"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">5 из 5</span></label
+                  >
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="review-text">Твой отзыв *</label
+                ><textarea
+                  id="review-text"
+                  name="review"
+                  required
+                  minlength="10"
+                  maxlength="1000"
+                  rows="5"
+                  placeholder="Что понравилось? Что можно улучшить?"
+                ></textarea>
+              </div>
+              <label class="review-consent"
+                ><input type="checkbox" name="publish" value="yes" /><span
+                  >Разрешаю опубликовать отзыв на сайте студии.</span
+                ></label
+              >
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Отправить отзыв<svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M7 5h12v12" />
+                  </svg>
+                </button>
+                <p class="form-note">
+                  Откроется WhatsApp с готовым отзывом. Для отправки нажми
+                  «Отправить».
+                </p>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
     </main>

@@ -43,7 +43,16 @@
           "Тырмакты бекемдөө",
           "Френч / nail art",
           "Колго SPA-кам көрүү"
-        ]
+        ],
+        "reviewMsgIntro": "Naile Studio тууралуу пикир",
+        "reviewMsgName": "Аты",
+        "reviewMsgRating": "Баа",
+        "reviewMsgText": "Пикир",
+        "reviewMsgPublish": "Жарыялоого уруксат",
+        "reviewMsgYes": "ооба",
+        "reviewMsgNo": "жок",
+        "reviewNameError": "Атыңызды жазыңыз (кеминде 2 белги).",
+        "reviewTextError": "Пикириңиз кеминде 10 белгиден турушу керек."
       }
     </script>
   </head>
@@ -294,6 +303,112 @@
               class="contact-image"
             />
           </aside>
+        </div>
+      </section>
+      <section class="section-pad review-form-section" id="leave-review">
+        <div class="container review-form-layout">
+          <div class="review-form-intro reveal">
+            <div class="eyebrow">AFTER YOUR VISIT</div>
+            <h2 class="section-title">Таасириңиз менен <em>бөлүшүңүз.</em></h2>
+            <p class="body-copy">
+              Бизден маникюр жасаттыңызбы? Кандай болгонун айтып бериңиз.
+            </p>
+          </div>
+          <div class="booking-panel reveal">
+            <form id="review-form">
+              <div class="field">
+                <label for="review-name">Атыңыз *</label
+                ><input
+                  id="review-name"
+                  name="name"
+                  type="text"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                  autocomplete="name"
+                  placeholder="Сизге кандай кайрылсак болот"
+                />
+              </div>
+              <fieldset class="review-rating-field">
+                <legend>Бааңыз *</legend>
+                <div class="review-stars">
+                  <label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="1"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">1 5тен</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="2"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">2 5тен</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="3"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">3 5тен</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="4"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">4 5тен</span></label
+                  ><label class="review-star-option"
+                    ><input
+                      type="radio"
+                      name="rating"
+                      value="5"
+                      required
+                    /><span class="review-star" aria-hidden="true">★</span
+                    ><span class="visually-hidden">5 5тен</span></label
+                  >
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="review-text">Пикириңиз *</label
+                ><textarea
+                  id="review-text"
+                  name="review"
+                  required
+                  minlength="10"
+                  maxlength="1000"
+                  rows="5"
+                  placeholder="Эмне жакты? Эмнени жакшыртса болот?"
+                ></textarea>
+              </div>
+              <label class="review-consent"
+                ><input type="checkbox" name="publish" value="yes" /><span
+                  >Пикиримди студиянын сайтына жарыялоого уруксат берем.</span
+                ></label
+              >
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Пикир жөнөтүү<svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 19 19 5M7 5h12v12" />
+                  </svg>
+                </button>
+                <p class="form-note">
+                  Даяр билдирүү менен WhatsApp ачылат. Жөнөтүү үчүн «Жөнөтүү»
+                  баскычын басыңыз.
+                </p>
+              </div>
+            </form>
+          </div>
         </div>
       </section>
     </main>

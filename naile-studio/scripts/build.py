@@ -209,9 +209,31 @@ TRANSLATIONS = {
         "эстетике.",
         "aboutBody2": "В каждом образе есть свой характер. Именно поэтому мы уделяем внимание гармонии формы, "
         "цвета и деталей — чтобы маникюр становился естественным продолжением твоего стиля.",
-        "reviewsTag": "KIND WORDS",
-        "reviewsTitle": "Ваши <em>тёплые слова.</em>",
-        "reviewsDesc": "Впечатления о визитах в Naile Studio.",
+        "reviewCtaTag": "YOUR STORY",
+        "reviewCtaTitle": "Уже были <em>у нас?</em>",
+        "reviewCtaDesc": "После визита поделись впечатлениями. Нам важно твоё мнение.",
+        "reviewCtaButton": "Оставить отзыв",
+        "reviewFormTag": "AFTER YOUR VISIT",
+        "reviewFormTitle": "Поделись <em>впечатлениями.</em>",
+        "reviewFormDesc": "Уже была у нас на маникюре? Расскажи, как всё прошло.",
+        "reviewFormName": "Твоё имя",
+        "reviewFormNamePlaceholder": "Как к тебе обращаться",
+        "reviewFormRating": "Оценка",
+        "reviewFormRatingSuffix": "из 5",
+        "reviewFormText": "Твой отзыв",
+        "reviewFormTextPlaceholder": "Что понравилось? Что можно улучшить?",
+        "reviewFormPublish": "Разрешаю опубликовать отзыв на сайте студии.",
+        "reviewFormSubmit": "Отправить отзыв",
+        "reviewFormNote": "Откроется WhatsApp с готовым отзывом. Для отправки нажми «Отправить».",
+        "reviewNameError": "Укажи имя (не менее 2 символов).",
+        "reviewTextError": "Напиши отзыв хотя бы из 10 символов.",
+        "reviewMsgIntro": "Отзыв о Naile Studio",
+        "reviewMsgName": "Имя",
+        "reviewMsgRating": "Оценка",
+        "reviewMsgText": "Отзыв",
+        "reviewMsgPublish": "Разрешение на публикацию",
+        "reviewMsgYes": "да",
+        "reviewMsgNo": "нет",
         "aboutBand": [
             ("Точность", "Внимание к форме, покрытию и маленьким деталям."),
             ("Комфорт", "Спокойная атмосфера и приятный ритм посещения."),
@@ -442,9 +464,31 @@ TRANSLATIONS = {
         "Биздин мамиле тыкан ишке, каалоолоруңузга урмат көрсөтүүгө жана эстетикага негизделет.",
         "aboutBody2": "Ар бир образдын өз мүнөзү бар. Ошондуктан биз формага, түскө жана майда деталдардын "
         "шайкештигине көңүл бурабыз. Маникюр сиздин стилиңиздин табигый бөлүгү болсун.",
-        "reviewsTag": "KIND WORDS",
-        "reviewsTitle": "Сиздин <em>жылуу сөздөрүңүз.</em>",
-        "reviewsDesc": "Naile Studio тууралуу кардарлардын пикирлери.",
+        "reviewCtaTag": "YOUR STORY",
+        "reviewCtaTitle": "Бизге <em>келип көрдүңүзбү?</em>",
+        "reviewCtaDesc": "Келгенден кийинки таасириңиз менен бөлүшүңүз. Пикириңиз биз үчүн маанилүү.",
+        "reviewCtaButton": "Пикир калтыруу",
+        "reviewFormTag": "AFTER YOUR VISIT",
+        "reviewFormTitle": "Таасириңиз менен <em>бөлүшүңүз.</em>",
+        "reviewFormDesc": "Бизден маникюр жасаттыңызбы? Кандай болгонун айтып бериңиз.",
+        "reviewFormName": "Атыңыз",
+        "reviewFormNamePlaceholder": "Сизге кандай кайрылсак болот",
+        "reviewFormRating": "Бааңыз",
+        "reviewFormRatingSuffix": "5тен",
+        "reviewFormText": "Пикириңиз",
+        "reviewFormTextPlaceholder": "Эмне жакты? Эмнени жакшыртса болот?",
+        "reviewFormPublish": "Пикиримди студиянын сайтына жарыялоого уруксат берем.",
+        "reviewFormSubmit": "Пикир жөнөтүү",
+        "reviewFormNote": "Даяр билдирүү менен WhatsApp ачылат. Жөнөтүү үчүн «Жөнөтүү» баскычын басыңыз.",
+        "reviewNameError": "Атыңызды жазыңыз (кеминде 2 белги).",
+        "reviewTextError": "Пикириңиз кеминде 10 белгиден турушу керек.",
+        "reviewMsgIntro": "Naile Studio тууралуу пикир",
+        "reviewMsgName": "Аты",
+        "reviewMsgRating": "Баа",
+        "reviewMsgText": "Пикир",
+        "reviewMsgPublish": "Жарыялоого уруксат",
+        "reviewMsgYes": "ооба",
+        "reviewMsgNo": "жок",
         "aboutBand": [
             ("Тактык", "Формага, каптоого жана майда деталдарга көңүл буруу."),
             ("Ыңгайлуулук", "Жагымдуу атмосфера жана тынч ритм."),
@@ -673,9 +717,31 @@ TRANSLATIONS = {
         "aesthetics.",
         "aboutBody2": "Every look has its own character. We pay attention to the balance of shape, shade and tiny "
         "details so a manicure can feel like a natural expression of your personal style.",
-        "reviewsTag": "KIND WORDS",
-        "reviewsTitle": "Your <em>kind words.</em>",
-        "reviewsDesc": "Notes about visits to Naile Studio.",
+        "reviewCtaTag": "YOUR STORY",
+        "reviewCtaTitle": "Visited <em>our studio?</em>",
+        "reviewCtaDesc": "We'd love to hear about your experience after your appointment.",
+        "reviewCtaButton": "Leave a review",
+        "reviewFormTag": "AFTER YOUR VISIT",
+        "reviewFormTitle": "Share your <em>experience.</em>",
+        "reviewFormDesc": "Had a manicure with us? Tell us how it went.",
+        "reviewFormName": "Your name",
+        "reviewFormNamePlaceholder": "How should we address you?",
+        "reviewFormRating": "Rating",
+        "reviewFormRatingSuffix": "out of 5",
+        "reviewFormText": "Your review",
+        "reviewFormTextPlaceholder": "What did you like? What could we improve?",
+        "reviewFormPublish": "I agree to my review being published on the studio website.",
+        "reviewFormSubmit": "Send review",
+        "reviewFormNote": "WhatsApp will open with your review ready. Tap Send to submit it.",
+        "reviewNameError": "Please enter a name of at least 2 characters.",
+        "reviewTextError": "Please write at least 10 characters.",
+        "reviewMsgIntro": "Naile Studio review",
+        "reviewMsgName": "Name",
+        "reviewMsgRating": "Rating",
+        "reviewMsgText": "Review",
+        "reviewMsgPublish": "Permission to publish",
+        "reviewMsgYes": "yes",
+        "reviewMsgNo": "no",
         "aboutBand": [
             ("Precision", "Care in every shape, finish and smallest detail."),
             ("Comfort", "A peaceful atmosphere, at a pace that feels right."),
@@ -902,15 +968,16 @@ def gallery(t, locale):
     )
 
 
-def reviews_section(t, locale):
-    reviews = json.loads(
-        (ROOT / "assets/data/reviews.json").read_text(encoding="utf-8")
+def review_invitation(t, locale):
+    return (
+        '<section class="section-pad review-invitation">'
+        '<div class="container review-invitation-content reveal">'
+        f'<div class="eyebrow">{t["reviewCtaTag"]}</div>'
+        f'<h2 class="section-title">{t["reviewCtaTitle"]}</h2>'
+        f'<p class="body-copy">{t["reviewCtaDesc"]}</p>'
+        f"{button(href(locale, 'about', 'contact') + '#leave-review', t['reviewCtaButton'])}"
+        "</div></section>"
     )
-    cards = "".join(
-        f'<blockquote class="review-card reveal"><span class="review-index">{index:02d} /</span><p>{escape(review[locale])}</p></blockquote>'
-        for index, review in enumerate(reviews, start=1)
-    )
-    return f'<section class="section-pad reviews-section" id="reviews"><div class="container">{section_header(t["reviewsTag"], t["reviewsTitle"], t["reviewsDesc"])}<div class="review-grid">{cards}</div></div></section>'
 
 
 def about(t, locale):
@@ -929,9 +996,54 @@ def about(t, locale):
             "interior",
         )
         + f"""<section class="section-pad"><div class="container about-story"><div class="reveal">{picture("hands", "Manicure close up", 1050, "about-story-photo")}</div><div class="reveal"><div class="eyebrow">{t["aboutTag"]}</div><h2 class="section-title">{t["aboutTitle"]}</h2><p class="body-copy">{t["aboutBody"]}</p><p class="body-copy">{t["aboutBody2"]}</p><div class="divider-line"></div>{button(href(locale, "about", "contact"), t["book"])}</div></div></section>"""
-        + reviews_section(t, locale)
+        + review_invitation(t, locale)
         + f'''<section class="section-pad service-preview"><div class="container"><div class="feature-band">{bands}</div><div class="about-story" style="margin-top:90px"><div class="reveal"><div class="eyebrow">{t["aboutDetailTag"]}</div><h2 class="section-title">{t["aboutDetailTitle"]}</h2><p class="body-copy">{t["aboutDetailBody"]}</p><a class="text-link" href="{href(locale, "about", "gallery")}">{t["viewGallery"]}{ARROW}</a></div><div class="reveal"><div class="about-photo-grid">{picture("rose", "Soft pink manicure", 800)}{picture("polish", "Nail polish bottles", 640)}</div></div></div></div></section>'''
         + cta(t, locale, "about")
+    )
+
+
+def review_form_section(t):
+    stars = "".join(
+        (
+            f'<label class="review-star-option">'
+            f'<input type="radio" name="rating" value="{rating}" required>'
+            f'<span class="review-star" aria-hidden="true">★</span>'
+            f'<span class="visually-hidden">{rating} {escape(t["reviewFormRatingSuffix"])}</span>'
+            "</label>"
+        )
+        for rating in range(1, 6)
+    )
+    return (
+        '<section class="section-pad review-form-section" id="leave-review">'
+        '<div class="container review-form-layout">'
+        '<div class="review-form-intro reveal">'
+        f'<div class="eyebrow">{t["reviewFormTag"]}</div>'
+        f'<h2 class="section-title">{t["reviewFormTitle"]}</h2>'
+        f'<p class="body-copy">{t["reviewFormDesc"]}</p>'
+        "</div>"
+        '<div class="booking-panel reveal">'
+        '<form id="review-form">'
+        '<div class="field">'
+        f'<label for="review-name">{t["reviewFormName"]} *</label>'
+        f'<input id="review-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="{escape(t["reviewFormNamePlaceholder"], quote=True)}">'
+        "</div>"
+        '<fieldset class="review-rating-field">'
+        f"<legend>{t['reviewFormRating']} *</legend>"
+        f'<div class="review-stars">{stars}</div>'
+        "</fieldset>"
+        '<div class="field">'
+        f'<label for="review-text">{t["reviewFormText"]} *</label>'
+        f'<textarea id="review-text" name="review" required minlength="10" maxlength="1000" rows="5" placeholder="{escape(t["reviewFormTextPlaceholder"], quote=True)}"></textarea>'
+        "</div>"
+        '<label class="review-consent">'
+        '<input type="checkbox" name="publish" value="yes">'
+        f"<span>{t['reviewFormPublish']}</span>"
+        "</label>"
+        '<div class="form-actions">'
+        f'<button type="submit" class="btn btn-primary">{t["reviewFormSubmit"]}{ARROW}</button>'
+        f'<p class="form-note">{t["reviewFormNote"]}</p>'
+        "</div>"
+        "</form></div></div></section>"
     )
 
 
@@ -953,6 +1065,7 @@ def contact(t, locale):
             t["contactHeroDesc"],
         )
         + f'''<section class="section-pad"><div class="container contact-layout"><div class="booking-panel reveal"><div class="eyebrow">{t["contactFormTag"]}</div><h2>{t["contactFormTitle"]}</h2><p>{t["contactFormDesc"]}</p><form id="booking-form" novalidate><div class="form-grid"><div class="field"><label for="name">{t["fieldName"]} *</label><input id="name" name="name" required minlength="2" maxlength="80" autocomplete="name" placeholder="{t["fieldPlaceholderName"]}"></div><div class="field"><label for="phone">{t["fieldPhone"]} *</label><input id="phone" type="tel" name="phone" required minlength="7" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="{t["fieldPlaceholderPhone"]}"></div><div class="field full"><label for="service">{t["fieldService"]} *</label><select id="service" name="service" required><option value="">{t["fieldSelect"]}</option>{opts}</select></div><div class="field"><label for="date">{t["fieldDate"]} *</label><input id="date" name="date" type="date" required></div><div class="field"><label for="time">{t["fieldTime"]} *</label><select id="time" name="time" required><option value="">{t["fieldSelectTime"]}</option>{times}</select></div><div class="field full"><label for="comment">{t["fieldComment"]}</label><textarea id="comment" name="comment" maxlength="800" placeholder="{t["fieldPlaceholderComment"]}"></textarea></div></div><div class="form-actions"><button class="btn btn-primary" type="submit">{t["submit"]}{ARROW}</button><p class="form-note">{t["fieldNote"]}</p></div></form></div><aside class="contact-aside reveal"><div class="eyebrow">{t["contactAsideTag"]}</div><h3>{t["contactAsideTitle"]}</h3><p>{t["contactAsideDesc"]}</p><div class="contact-points"><div class="contact-point"><span class="step-number" aria-hidden="true">01</span><div><strong>{t["addressLabel"]}</strong><span>{t["addressValue"]}</span></div></div><div class="contact-point"><span class="step-number" aria-hidden="true">02</span><div><strong>{t["hoursLabel"]}</strong><span>{t["hoursValue"]}</span></div></div><div class="contact-point"><span class="step-number" aria-hidden="true">03</span><div><strong>{t["phoneLabel"]}</strong><span>{t["phoneValue"]}</span></div></div></div>{picture("interior", "Aesthetic nail salon", 850, "contact-image")}</aside></div></section>'''
+        + review_form_section(t)
     )
 
 
@@ -983,16 +1096,28 @@ def render(locale, page):
         f'<link rel="alternate" hreflang="{lng}" href="{href(locale, page, page, lng)}">'
         for lng in ["ky", "ru", "en"]
     )
-    json_t = json.dumps(
-        {
-            "messageTemplate": t["messageTemplate"],
-            "messagePhoneLabel": t["messagePhoneLabel"],
-            "messageNoteLabel": t["messageNoteLabel"],
-            "phoneError": t["phoneError"],
-            "serviceNames": [x[1] for x in t["services"]],
-        },
-        ensure_ascii=False,
-    ).replace("</", "<\\/")
+    page_data = {
+        "messageTemplate": t["messageTemplate"],
+        "messagePhoneLabel": t["messagePhoneLabel"],
+        "messageNoteLabel": t["messageNoteLabel"],
+        "phoneError": t["phoneError"],
+        "serviceNames": [x[1] for x in t["services"]],
+    }
+    if page == "contact":
+        page_data.update(
+            {
+                "reviewMsgIntro": t["reviewMsgIntro"],
+                "reviewMsgName": t["reviewMsgName"],
+                "reviewMsgRating": t["reviewMsgRating"],
+                "reviewMsgText": t["reviewMsgText"],
+                "reviewMsgPublish": t["reviewMsgPublish"],
+                "reviewMsgYes": t["reviewMsgYes"],
+                "reviewMsgNo": t["reviewMsgNo"],
+                "reviewNameError": t["reviewNameError"],
+                "reviewTextError": t["reviewTextError"],
+            }
+        )
+    json_t = json.dumps(page_data, ensure_ascii=False).replace("</", "<\\/")
     mobile_cta = (
         ""
         if page == "contact"
