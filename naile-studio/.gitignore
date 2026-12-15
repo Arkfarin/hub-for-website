@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.netlify/
+.ruff_cache/
+__pycache__/

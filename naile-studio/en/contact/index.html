@@ -44,15 +44,10 @@
           "French / nail art",
           "Hand SPA ritual"
         ],
-        "reviewMsgIntro": "Naile Studio review",
-        "reviewMsgName": "Name",
-        "reviewMsgRating": "Rating",
-        "reviewMsgText": "Review",
-        "reviewMsgPublish": "Permission to publish",
-        "reviewMsgYes": "yes",
-        "reviewMsgNo": "no",
         "reviewNameError": "Please enter a name of at least 2 characters.",
-        "reviewTextError": "Please write at least 10 characters."
+        "reviewTextError": "Please write at least 10 characters.",
+        "reviewSendError": "Could not publish your review. Check your connection and try again.",
+        "reviewSubmitting": "Publishing review…"
       }
     </script>
   </head>
@@ -318,7 +313,7 @@
             </p>
           </div>
           <div class="booking-panel reveal">
-            <form id="review-form">
+            <form id="review-form" data-success-url="../about/#reviews">
               <div class="field">
                 <label for="review-name">Your name *</label
                 ><input
@@ -401,11 +396,23 @@
                 ></textarea>
               </div>
               <label class="review-consent"
-                ><input type="checkbox" name="publish" value="yes" /><span
+                ><input
+                  type="checkbox"
+                  name="publish"
+                  value="yes"
+                  required
+                /><span
                   >I agree to my review being published on the studio
                   website.</span
                 ></label
-              >
+              ><label class="review-honeypot" aria-hidden="true"
+                >Website
+                <input
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+              /></label>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">
                   Send review<svg
@@ -417,9 +424,15 @@
                   </svg>
                 </button>
                 <p class="form-note">
-                  WhatsApp will open with your review ready. Tap Send to submit
-                  it.
+                  Your review will appear on our About page as soon as it is
+                  submitted.
                 </p>
+                <p
+                  class="review-form-status"
+                  id="review-form-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </div>
             </form>
           </div>

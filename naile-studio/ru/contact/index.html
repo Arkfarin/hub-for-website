@@ -44,15 +44,10 @@
           "Френч / nail art",
           "SPA-уход для рук"
         ],
-        "reviewMsgIntro": "Отзыв о Naile Studio",
-        "reviewMsgName": "Имя",
-        "reviewMsgRating": "Оценка",
-        "reviewMsgText": "Отзыв",
-        "reviewMsgPublish": "Разрешение на публикацию",
-        "reviewMsgYes": "да",
-        "reviewMsgNo": "нет",
         "reviewNameError": "Укажи имя (не менее 2 символов).",
-        "reviewTextError": "Напиши отзыв хотя бы из 10 символов."
+        "reviewTextError": "Напиши отзыв хотя бы из 10 символов.",
+        "reviewSendError": "Не удалось опубликовать отзыв. Проверь соединение и попробуй ещё раз.",
+        "reviewSubmitting": "Публикуем отзыв…"
       }
     </script>
   </head>
@@ -308,7 +303,7 @@
             </p>
           </div>
           <div class="booking-panel reveal">
-            <form id="review-form">
+            <form id="review-form" data-success-url="../about/#reviews">
               <div class="field">
                 <label for="review-name">Твоё имя *</label
                 ><input
@@ -391,10 +386,22 @@
                 ></textarea>
               </div>
               <label class="review-consent"
-                ><input type="checkbox" name="publish" value="yes" /><span
+                ><input
+                  type="checkbox"
+                  name="publish"
+                  value="yes"
+                  required
+                /><span
                   >Разрешаю опубликовать отзыв на сайте студии.</span
                 ></label
-              >
+              ><label class="review-honeypot" aria-hidden="true"
+                >Website
+                <input
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+              /></label>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">
                   Отправить отзыв<svg
@@ -406,9 +413,14 @@
                   </svg>
                 </button>
                 <p class="form-note">
-                  Откроется WhatsApp с готовым отзывом. Для отправки нажми
-                  «Отправить».
+                  После отправки отзыв сразу появится на странице «О студии».
                 </p>
+                <p
+                  class="review-form-status"
+                  id="review-form-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </div>
             </form>
           </div>

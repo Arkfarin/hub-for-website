@@ -44,15 +44,10 @@
           "Френч / nail art",
           "Колго SPA-кам көрүү"
         ],
-        "reviewMsgIntro": "Naile Studio тууралуу пикир",
-        "reviewMsgName": "Аты",
-        "reviewMsgRating": "Баа",
-        "reviewMsgText": "Пикир",
-        "reviewMsgPublish": "Жарыялоого уруксат",
-        "reviewMsgYes": "ооба",
-        "reviewMsgNo": "жок",
         "reviewNameError": "Атыңызды жазыңыз (кеминде 2 белги).",
-        "reviewTextError": "Пикириңиз кеминде 10 белгиден турушу керек."
+        "reviewTextError": "Пикириңиз кеминде 10 белгиден турушу керек.",
+        "reviewSendError": "Пикирди жарыялоо мүмкүн болгон жок. Байланышты текшерип, кайра аракет кылыңыз.",
+        "reviewSubmitting": "Пикир жарыяланууда…"
       }
     </script>
   </head>
@@ -315,7 +310,7 @@
             </p>
           </div>
           <div class="booking-panel reveal">
-            <form id="review-form">
+            <form id="review-form" data-success-url="../about/#reviews">
               <div class="field">
                 <label for="review-name">Атыңыз *</label
                 ><input
@@ -398,10 +393,22 @@
                 ></textarea>
               </div>
               <label class="review-consent"
-                ><input type="checkbox" name="publish" value="yes" /><span
+                ><input
+                  type="checkbox"
+                  name="publish"
+                  value="yes"
+                  required
+                /><span
                   >Пикиримди студиянын сайтына жарыялоого уруксат берем.</span
                 ></label
-              >
+              ><label class="review-honeypot" aria-hidden="true"
+                >Website
+                <input
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+              /></label>
               <div class="form-actions">
                 <button type="submit" class="btn btn-primary">
                   Пикир жөнөтүү<svg
@@ -413,9 +420,15 @@
                   </svg>
                 </button>
                 <p class="form-note">
-                  Даяр билдирүү менен WhatsApp ачылат. Жөнөтүү үчүн «Жөнөтүү»
-                  баскычын басыңыз.
+                  Жөнөткөндөн кийин пикириңиз «Студия жөнүндө» барагында дароо
+                  көрүнөт.
                 </p>
+                <p
+                  class="review-form-status"
+                  id="review-form-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </div>
             </form>
           </div>

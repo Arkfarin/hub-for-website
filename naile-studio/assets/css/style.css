@@ -1858,17 +1858,96 @@ textarea:focus-visible {
   margin-top: 1px;
 }
 
-/* Review invitation on About and customer feedback after booking. */
-.review-invitation {
+/* Customer reviews on About, and new reviews after booking. */
+.reviews-section {
   background: var(--ivory);
+}
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.review-grid:empty {
+  display: none;
+}
+.review-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 0;
+  margin: 0;
+  padding: 32px 36px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.review-card p {
+  font: 400 clamp(18px, 1.65vw, 23px)/1.55 var(--serif);
+  color: var(--ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.review-index {
+  font: italic 23px var(--serif);
+  color: var(--rose);
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--wine);
+  font-weight: 700;
+}
+.review-card-stars {
+  color: var(--gold);
+  letter-spacing: 0.07em;
+  font-size: 16px;
+}
+.review-date {
+  color: var(--sub);
+  font-size: 11px;
+}
+.reviews-status {
+  font-size: 12px;
+  color: var(--sub);
+  margin: 18px 0;
+}
+.reviews-status[hidden] {
+  display: none;
+}
+.review-grid#live-reviews:not(:empty) {
+  margin-bottom: 22px;
 }
 .review-invitation-content {
   text-align: center;
   max-width: 720px;
-  margin: auto;
+  margin: 60px auto 0;
 }
-.review-invitation .body-copy {
+.review-invitation-title {
+  font: 400 clamp(31px, 4vw, 49px)/1.2 var(--serif);
+  letter-spacing: -0.03em;
+  margin: 0 0 18px;
+}
+.review-invitation-content .body-copy {
   margin: 0 auto 30px;
+}
+.review-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.review-form-status {
+  margin: 0;
+  font-size: 12px;
+  color: var(--wine);
+}
+.review-form-status:empty {
+  display: none;
 }
 .review-form-section {
   background: var(--cream);
@@ -1994,6 +2073,14 @@ textarea:focus-visible {
   }
 }
 @media (max-width: 680px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .review-card {
+    padding: 25px 26px;
+    gap: 22px;
+  }
   .review-form-layout .booking-panel {
     padding: 25px 18px;
   }

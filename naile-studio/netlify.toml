@@ -1,0 +1,9 @@
+[build]
+  # Configure the Netlify site's base directory as "naile-studio".
+  # HTML is committed by scripts/build.py; copying avoids publishing server code.
+  command = "mkdir -p dist && cp -R assets en ky ru index.html dist/"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

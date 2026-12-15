@@ -250,8 +250,69 @@
     );
   }
 
-  // Reviews are composed locally and handed to the studio via WhatsApp.
-  // The website is static, so submitting does not publish a review automatically.
+  // Live public reviews are fetched from the same server as the website.
+  const reviewsList = $("#live-reviews");
+  if (reviewsList) {
+    const reviewsStatus = $("#reviews-status");
+    const displayReview = (review) => {
+      if (
+        !review ||
+        typeof review.name !== "string" ||
+        typeof review.text !== "string" ||
+        !Number.isInteger(review.rating) ||
+        review.rating < 1 ||
+        review.rating > 5
+      )
+        return;
+      const card = document.createElement("blockquote");
+      card.className = "review-card";
+      const stars = document.createElement("span");
+      stars.className = "review-card-stars";
+      stars.textContent =
+        "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+      stars.setAttribute(
+        "aria-label",
+        `${review.rating} ${reviewsList.dataset.ratingSuffix}`,
+      );
+      const message = document.createElement("p");
+      message.textContent = review.text;
+      const author = document.createElement("footer");
+      author.className = "review-author";
+      const name = document.createElement("span");
+      name.textContent = review.name;
+      author.append(name);
+      const date = new Date(review.createdAt);
+      if (!Number.isNaN(date.getTime())) {
+        const dateLabel = document.createElement("span");
+        dateLabel.className = "review-date";
+        dateLabel.textContent = new Intl.DateTimeFormat(
+          document.documentElement.lang || "ru",
+          { year: "numeric", month: "short", day: "numeric" },
+        ).format(date);
+        author.append(dateLabel);
+      }
+      card.append(stars, message, author);
+      reviewsList.append(card);
+    };
+    fetch("/api/reviews", {
+      cache: "no-store",
+      headers: { Accept: "application/json" },
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("Cannot load reviews");
+        return response.json();
+      })
+      .then((result) => {
+        if (!Array.isArray(result.reviews)) throw new Error("Invalid reviews");
+        result.reviews.forEach(displayReview);
+        reviewsStatus.hidden = true;
+      })
+      .catch(() => {
+        reviewsStatus.textContent = reviewsStatus.dataset.error;
+      });
+  }
+
+  // Submissions are stored by the public reviews API before redirecting.
   const reviewForm = $("#review-form");
   if (reviewForm) {
     const reviewName = $("#review-name");
@@ -292,7 +353,7 @@
     [reviewName, reviewText].forEach((field) =>
       field.addEventListener("input", () => field.setCustomValidity("")),
     );
-    reviewForm.addEventListener("submit", (event) => {
+    reviewForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (!reviewForm.reportValidity()) return;
       const data = new FormData(reviewForm);
@@ -315,15 +376,34 @@
       }
       if (!Number.isInteger(rating) || rating < 1 || rating > 5) return;
       const publish = data.get("publish") === "yes";
-      const message = [
-        translations.reviewMsgIntro || "Naile Studio review",
-        "",
-        `${translations.reviewMsgName || "Name"}: ${name}`,
-        `${translations.reviewMsgRating || "Rating"}: ${rating}/5`,
-        `${translations.reviewMsgText || "Review"}: ${review}`,
-        `${translations.reviewMsgPublish || "Permission to publish"}: ${publish ? translations.reviewMsgYes || "yes" : translations.reviewMsgNo || "no"}`,
-      ].join("\n");
-      window.location.assign(studioWhatsappUrl(message));
+      if (!publish) return;
+      const submitButton = $('button[type="submit"]', reviewForm);
+      const status = $("#review-form-status", reviewForm);
+      submitButton.disabled = true;
+      status.textContent =
+        translations.reviewSubmitting || "Publishing review…";
+      try {
+        const response = await fetch("/api/reviews", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            rating,
+            text: review,
+            publish,
+            website: String(data.get("website") || ""),
+          }),
+        });
+        if (!response.ok) throw new Error("Review was not saved");
+        const result = await response.json();
+        if (!result.review?.id) throw new Error("Invalid save response");
+        window.location.assign(reviewForm.dataset.successUrl);
+      } catch {
+        status.textContent =
+          translations.reviewSendError ||
+          "Could not publish your review. Please try again.";
+        submitButton.disabled = false;
+      }
     });
   }
 

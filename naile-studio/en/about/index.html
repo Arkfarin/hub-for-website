@@ -188,21 +188,76 @@
           </div>
         </div>
       </section>
-      <section class="section-pad review-invitation">
-        <div class="container review-invitation-content reveal">
-          <div class="eyebrow">YOUR STORY</div>
-          <h2 class="section-title">Visited <em>our studio?</em></h2>
-          <p class="body-copy">
-            We'd love to hear about your experience after your appointment.
+      <section class="section-pad reviews-section" id="reviews">
+        <div class="container">
+          <div class="section-intro reveal">
+            <div>
+              <div class="eyebrow">KIND WORDS</div>
+              <h2 class="section-title">Your <em>kind words.</em></h2>
+            </div>
+            <div><p>Reviews from Naile Studio visitors.</p></div>
+          </div>
+          <div
+            class="review-grid"
+            id="live-reviews"
+            aria-live="polite"
+            data-rating-suffix="out of 5"
+          ></div>
+          <p
+            class="reviews-status"
+            id="reviews-status"
+            role="status"
+            data-loading="Loading new reviews…"
+            data-error="New reviews are temporarily unavailable."
+          >
+            Loading new reviews…
           </p>
-          <a class="btn btn-primary" href="../contact/#leave-review"
-            >Leave a review<svg
-              class="icon"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M5 19 19 5M7 5h12v12" /></svg
-          ></a>
+          <div class="review-grid sample-reviews">
+            <blockquote class="review-card reveal">
+              <span class="review-index">01 /</span>
+              <p>
+                I absolutely loved my manicure! Everything was neat, beautiful
+                and done with care. I&#x27;ll definitely be back ❤️
+              </p>
+            </blockquote>
+            <blockquote class="review-card reveal">
+              <span class="review-index">02 /</span>
+              <p>
+                A wonderful salon with a lovely atmosphere and a kind nail
+                technician. My nails turned out absolutely perfect!
+              </p>
+            </blockquote>
+            <blockquote class="review-card reveal">
+              <span class="review-index">03 /</span>
+              <p>
+                Thank you for the beautiful manicure! The work was so precise —
+                I&#x27;m delighted 😍
+              </p>
+            </blockquote>
+            <blockquote class="review-card reveal">
+              <span class="review-index">04 /</span>
+              <p>
+                I&#x27;m very happy with the result. A neat manicure, beautiful
+                polish and lovely service.
+              </p>
+            </blockquote>
+          </div>
+          <div class="review-invitation-content">
+            <h3 class="review-invitation-title">
+              Visited <em>our studio?</em>
+            </h3>
+            <p class="body-copy">
+              We'd love to hear about your experience after your appointment.
+            </p>
+            <a class="btn btn-primary" href="../contact/#leave-review"
+              >Leave a review<svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M7 5h12v12" /></svg
+            ></a>
+          </div>
         </div>
       </section>
       <section class="section-pad service-preview">
