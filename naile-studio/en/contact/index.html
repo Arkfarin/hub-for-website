@@ -334,47 +334,57 @@
               </div>
               <fieldset class="review-rating-field">
                 <legend>Rating *</legend>
-                <div class="review-stars">
-                  <label class="review-star-option"
-                    ><input
-                      type="radio"
-                      name="rating"
-                      value="1"
-                      required
-                    /><span class="review-star" aria-hidden="true">★</span
-                    ><span class="visually-hidden">1 out of 5</span></label
-                  ><label class="review-star-option"
-                    ><input
-                      type="radio"
-                      name="rating"
-                      value="2"
-                      required
-                    /><span class="review-star" aria-hidden="true">★</span
-                    ><span class="visually-hidden">2 out of 5</span></label
-                  ><label class="review-star-option"
-                    ><input
-                      type="radio"
-                      name="rating"
-                      value="3"
-                      required
-                    /><span class="review-star" aria-hidden="true">★</span
-                    ><span class="visually-hidden">3 out of 5</span></label
-                  ><label class="review-star-option"
-                    ><input
-                      type="radio"
-                      name="rating"
-                      value="4"
-                      required
-                    /><span class="review-star" aria-hidden="true">★</span
-                    ><span class="visually-hidden">4 out of 5</span></label
-                  ><label class="review-star-option"
-                    ><input
-                      type="radio"
-                      name="rating"
-                      value="5"
-                      required
-                    /><span class="review-star" aria-hidden="true">★</span
-                    ><span class="visually-hidden">5 out of 5</span></label
+                <div class="review-rating-control">
+                  <div class="review-stars">
+                    <label class="review-star-option"
+                      ><input
+                        type="radio"
+                        name="rating"
+                        value="1"
+                        required
+                      /><span class="review-star" aria-hidden="true">★</span
+                      ><span class="visually-hidden">1 out of 5</span></label
+                    ><label class="review-star-option"
+                      ><input
+                        type="radio"
+                        name="rating"
+                        value="2"
+                        required
+                      /><span class="review-star" aria-hidden="true">★</span
+                      ><span class="visually-hidden">2 out of 5</span></label
+                    ><label class="review-star-option"
+                      ><input
+                        type="radio"
+                        name="rating"
+                        value="3"
+                        required
+                      /><span class="review-star" aria-hidden="true">★</span
+                      ><span class="visually-hidden">3 out of 5</span></label
+                    ><label class="review-star-option"
+                      ><input
+                        type="radio"
+                        name="rating"
+                        value="4"
+                        required
+                      /><span class="review-star" aria-hidden="true">★</span
+                      ><span class="visually-hidden">4 out of 5</span></label
+                    ><label class="review-star-option"
+                      ><input
+                        type="radio"
+                        name="rating"
+                        value="5"
+                        required
+                      /><span class="review-star" aria-hidden="true">★</span
+                      ><span class="visually-hidden">5 out of 5</span></label
+                    >
+                  </div>
+                  <output
+                    class="review-rating-value"
+                    id="review-rating-value"
+                    aria-live="polite"
+                    data-suffix="out of 5"
+                    data-placeholder="Choose a rating"
+                    >Choose a rating</output
                   >
                 </div>
               </fieldset>

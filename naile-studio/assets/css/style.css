@@ -1903,10 +1903,22 @@ textarea:focus-visible {
   color: var(--wine);
   margin-bottom: 12px;
 }
+.review-rating-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
 .review-stars {
   display: flex;
   gap: 5px;
   align-items: center;
+}
+.review-rating-value {
+  min-width: 120px;
+  color: var(--wine);
+  font-size: 12px;
+  font-weight: 600;
 }
 .review-star-option {
   position: relative;
@@ -1940,22 +1952,9 @@ textarea:focus-visible {
   outline: 2px solid var(--rose);
   outline-offset: 2px;
 }
-.review-stars:has(input[value="1"]:checked)
-  .review-star-option:nth-child(-n + 1)
-  .review-star,
-.review-stars:has(input[value="2"]:checked)
-  .review-star-option:nth-child(-n + 2)
-  .review-star,
-.review-stars:has(input[value="3"]:checked)
-  .review-star-option:nth-child(-n + 3)
-  .review-star,
-.review-stars:has(input[value="4"]:checked)
-  .review-star-option:nth-child(-n + 4)
-  .review-star,
-.review-stars:has(input[value="5"]:checked)
-  .review-star-option:nth-child(-n + 5)
-  .review-star {
-  color: var(--rose);
+.review-star-option.is-active .review-star {
+  color: var(--gold);
+  transform: scale(1.08);
 }
 .review-consent {
   display: flex;

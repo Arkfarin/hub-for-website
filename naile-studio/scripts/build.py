@@ -220,6 +220,7 @@ TRANSLATIONS = {
         "reviewFormNamePlaceholder": "Как к тебе обращаться",
         "reviewFormRating": "Оценка",
         "reviewFormRatingSuffix": "из 5",
+        "reviewFormRatingPlaceholder": "Выбери оценку",
         "reviewFormText": "Твой отзыв",
         "reviewFormTextPlaceholder": "Что понравилось? Что можно улучшить?",
         "reviewFormPublish": "Разрешаю опубликовать отзыв на сайте студии.",
@@ -475,6 +476,7 @@ TRANSLATIONS = {
         "reviewFormNamePlaceholder": "Сизге кандай кайрылсак болот",
         "reviewFormRating": "Бааңыз",
         "reviewFormRatingSuffix": "5тен",
+        "reviewFormRatingPlaceholder": "Баа тандаңыз",
         "reviewFormText": "Пикириңиз",
         "reviewFormTextPlaceholder": "Эмне жакты? Эмнени жакшыртса болот?",
         "reviewFormPublish": "Пикиримди студиянын сайтына жарыялоого уруксат берем.",
@@ -728,6 +730,7 @@ TRANSLATIONS = {
         "reviewFormNamePlaceholder": "How should we address you?",
         "reviewFormRating": "Rating",
         "reviewFormRatingSuffix": "out of 5",
+        "reviewFormRatingPlaceholder": "Choose a rating",
         "reviewFormText": "Your review",
         "reviewFormTextPlaceholder": "What did you like? What could we improve?",
         "reviewFormPublish": "I agree to my review being published on the studio website.",
@@ -1029,7 +1032,10 @@ def review_form_section(t):
         "</div>"
         '<fieldset class="review-rating-field">'
         f"<legend>{t['reviewFormRating']} *</legend>"
+        '<div class="review-rating-control">'
         f'<div class="review-stars">{stars}</div>'
+        f'<output class="review-rating-value" id="review-rating-value" aria-live="polite" data-suffix="{escape(t["reviewFormRatingSuffix"], quote=True)}" data-placeholder="{escape(t["reviewFormRatingPlaceholder"], quote=True)}">{escape(t["reviewFormRatingPlaceholder"])}</output>'
+        "</div>"
         "</fieldset>"
         '<div class="field">'
         f'<label for="review-text">{t["reviewFormText"]} *</label>'

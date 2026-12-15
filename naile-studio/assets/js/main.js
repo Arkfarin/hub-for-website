@@ -256,6 +256,39 @@
   if (reviewForm) {
     const reviewName = $("#review-name");
     const reviewText = $("#review-text");
+    const reviewStars = $(".review-stars", reviewForm);
+    const ratingOptions = $$('input[name="rating"]', reviewForm);
+    const ratingOutput = $("#review-rating-value", reviewForm);
+    if (reviewStars && ratingOutput && ratingOptions.length === 5) {
+      const paintRating = (preview = null) => {
+        const selected = ratingOptions.find((input) => input.checked);
+        const rating = selected ? Number(selected.value) : 0;
+        const highlighted = preview ?? rating;
+        ratingOptions.forEach((input, index) => {
+          input
+            .closest(".review-star-option")
+            .classList.toggle("is-active", index < highlighted);
+        });
+        ratingOutput.textContent = rating
+          ? `${rating} ${ratingOutput.dataset.suffix}`
+          : ratingOutput.dataset.placeholder;
+      };
+
+      ratingOptions.forEach((input) => {
+        input.addEventListener("change", () => paintRating());
+        input.addEventListener("focus", () => paintRating(Number(input.value)));
+        input.addEventListener("blur", () => paintRating());
+        input
+          .closest(".review-star-option")
+          .addEventListener("pointerenter", (event) => {
+            if (event.pointerType !== "touch") {
+              paintRating(Number(input.value));
+            }
+          });
+      });
+      reviewStars.addEventListener("pointerleave", () => paintRating());
+      paintRating();
+    }
     [reviewName, reviewText].forEach((field) =>
       field.addEventListener("input", () => field.setCustomValidity("")),
     );
