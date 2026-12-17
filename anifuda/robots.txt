@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Clean-param: theme&accent&branding&transparent&animated /anifuda/
+
+Sitemap: https://go.farin.cc/anifuda/sitemap.xml
